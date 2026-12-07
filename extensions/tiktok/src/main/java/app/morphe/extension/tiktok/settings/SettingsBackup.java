@@ -637,7 +637,7 @@ public final class SettingsBackup {
         }
         String format = root.optString("format");
         if (!(FORMAT.equals(format) || LEGACY_FORMAT.equals(format))) {
-            throw new RejectedBackup(Reason.FORMAT, "Not a Hushfeed settings backup");
+            throw new RejectedBackup(Reason.FORMAT, "Not a TikTok+ settings backup");
         }
         // Absent is the first schema: a file written before the key existed still reads. Newer
         // is refused by both numbers, since applying a shape this build never saw field by field

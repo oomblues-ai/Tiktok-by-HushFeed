@@ -70,7 +70,7 @@ import app.morphe.extension.tiktok.wellbeing.SessionLockOverlay;
 @SuppressWarnings("deprecation")
 public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
     private static final String FEATURE_GATE_LAB_KEY = "action_feature_gate_lab";
-    private static final String PAUSE_SUMMARY = "Pause Hushfeed's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.";
+    private static final String PAUSE_SUMMARY = "Pause TikTok+'s switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.";
     /** A switch from a patch left unticked in the Manager is on no page and in no index, and
      *  nothing else on the screen says so (#29 looked for Fill without its patch). */
     private static final String NO_MATCHES_SUMMARY = "Try a different word or clear the search. "
@@ -201,7 +201,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         REGION("Region", "Country and network preferences", SettingsMenuPreference.Icon.REGION),
         BEHAVIOR("App", "Layout, search, profile and system", SettingsMenuPreference.Icon.BEHAVIOR),
         LOOK("Colors and language", "Theme, animated text and language", SettingsMenuPreference.Icon.PALETTE),
-        DIAGNOSTICS("Pause and diagnostics", "Pause Hushfeed, logging, hook status and reports", SettingsMenuPreference.Icon.DIAGNOSTICS),
+        DIAGNOSTICS("Pause and diagnostics", "Pause TikTok+, logging, hook status and reports", SettingsMenuPreference.Icon.DIAGNOSTICS),
         BACKUP("Backup and restore", "Save, restore, reset and undo your settings", SettingsMenuPreference.Icon.BACKUP);
 
         final String title;
@@ -279,7 +279,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
      * are gone, and a restart marker naming one of those opens the home page.
      */
     private enum Hub {
-        ABOUT("About Hushfeed", "Version, changes and licenses");
+        ABOUT("About TikTok+", "Version, changes and licenses");
 
         final String title;
         final String description;
@@ -377,7 +377,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
             ImportSeenVideoHistoryPreference.pickFile(activeFragment);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen TikTok+ settings, then choose the file"));
         }
     }
 
@@ -387,7 +387,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
             ImportedFontPreference.pickFile(activeFragment, emoji);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen TikTok+ settings, then choose the file"));
         }
     }
 
@@ -397,7 +397,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
             CustomBadgePreference.pickFile(activeFragment);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen TikTok+ settings, then choose the file"));
         }
     }
 
@@ -407,7 +407,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
             LikesExportPreference.pickFile(activeFragment);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen TikTok+ settings, then choose the file"));
         }
     }
 
@@ -434,7 +434,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
             SeenHistoryFilePreference.pickFile(activeFragment, request);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen TikTok+ settings, then choose the file"));
         }
     }
 
@@ -1608,7 +1608,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         // categories walked above, so each is indexed by hand. Their category line names where
         // a reader finds them, the home heading or the page; it said "Settings" for all of
         // them, which is no page.
-        String homeTitle = "Hushfeed";
+        String homeTitle = "TikTok+";
         String about = L10n.t(context, Hub.ABOUT.title);
         // Without an explicit entry, the Lab's title and summary returned zero results on a
         // patched phone even though the row was visible.
@@ -1627,7 +1627,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         results.add(new SearchResult(
                 Section.DIAGNOSTICS,
                 BaseSettings.PAUSED.key,
-                L10n.t(context, "Pause Hushfeed"),
+                L10n.t(context, "Pause TikTok+"),
                 L10n.t(context, PAUSE_SUMMARY),
                 L10n.t(context, Section.DIAGNOSTICS.title)
         ));
@@ -1635,7 +1635,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         results.add(new SearchResult(
                 null,
                 MorpheTikTokAboutPreference.KEY,
-                "Hushfeed",
+                "TikTok+",
                 MorpheTikTokAboutPreference.currentSummary(context).toString(),
                 about
         ));
@@ -1656,7 +1656,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
                     null,
                     ReleaseNotes.KEY,
                     L10n.t(context, "What's new"),
-                    L10n.f(context, "Changes in Hushfeed %1$s", ReleaseNotes.rowVersion(context, releaseVersion)),
+                    L10n.f(context, "Changes in TikTok+ %1$s", ReleaseNotes.rowVersion(context, releaseVersion)),
                     about,
                     "release notes changelog"
             ));
@@ -2273,7 +2273,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         steps.setPersistent(false);
         steps.setSelectable(false);
         steps.setTitle(L10n.t(context, "What to do"));
-        steps.setSummary(L10n.t(context, "Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause Hushfeed while you wait."));
+        steps.setSummary(L10n.t(context, "Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause TikTok+ while you wait."));
         // An icon like every row in a category, so the two line up (HushGram's first step wears PHONE).
         mark(steps, SettingsIcons.PHONE);
         steps.setOrder(0);
@@ -2487,7 +2487,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         String releaseVersion = releaseVersion();
         if (!ReleaseNotes.pending(context, releaseVersion)) return;
         SettingsMenuPreference notes = new SettingsMenuPreference(context, "What's new",
-                L10n.f(context, "Changes in Hushfeed %1$s", ReleaseNotes.rowVersion(context, releaseVersion)),
+                L10n.f(context, "Changes in TikTok+ %1$s", ReleaseNotes.rowVersion(context, releaseVersion)),
                 SettingsMenuPreference.Icon.NEWS, preference -> {
                     ReleaseNotes.show(context, releaseVersion, () -> screen.removePreference(preference));
                     return true;
@@ -2505,7 +2505,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
      * budget would be gone without waiting for anything.
      */
     private TogglePreference pauseRow(Context context) {
-        TogglePreference pause = new TogglePreference(context, "Pause Hushfeed", PAUSE_SUMMARY,
+        TogglePreference pause = new TogglePreference(context, "Pause TikTok+", PAUSE_SUMMARY,
                 BaseSettings.PAUSED);
         mark(pause, SettingsIcons.PAUSE);
         pause.setOnPreferenceChangeListener((preference, value) -> {
@@ -2518,7 +2518,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
             }
             if (Settings.SESSION_BUDGET_WAIT_TO_LOOSEN.savedValue()) {
                 SettingsActionBanner.showNotice(context, L10n.t(context,
-                        "Wait a day to loosen the budget is on, so Hushfeed stays on"));
+                        "Wait a day to loosen the budget is on, so TikTok+ stays on"));
                 return false;
             }
             return true;
@@ -2535,7 +2535,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         ChoicePreference theme = new ChoicePreference(context, "Settings theme", Settings.SETTINGS_THEME,
                 new String[]{"Match TikTok", "Always dark", "Always light"},
                 new String[]{"tiktok", "dark", "light"})
-                .withNote("Colors these settings and Hushfeed's own pop-ups.");
+                .withNote("Colors these settings and TikTok+'s own pop-ups.");
         mark(theme, SettingsIcons.MOON);
         theme.setOnPreferenceChangeListener((preference, value) -> {
             Settings.SETTINGS_THEME.save(String.valueOf(value));
@@ -2595,9 +2595,9 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
      * one picked here whatever TikTok shows. The page is built again so every row reads the pick.
      */
     private ChoicePreference languageRow(Context context) {
-        ChoicePreference language = new ChoicePreference(context, "Hushfeed language", Settings.HUSHFEED_LANGUAGE,
+        ChoicePreference language = new ChoicePreference(context, "TikTok+ language", Settings.HUSHFEED_LANGUAGE,
                 L10n.PICK_LABELS, L10n.PICK_VALUES)
-                .withNote("For Hushfeed's settings and messages. TikTok keeps its own language.");
+                .withNote("For TikTok+'s settings and messages. TikTok keeps its own language.");
         language.setIcon(SettingsMenuPreference.lineIconDrawable(context, SettingsMenuPreference.Icon.REGION));
         language.setOnPreferenceChangeListener((preference, value) -> {
             Settings.HUSHFEED_LANGUAGE.save(String.valueOf(value));
@@ -2635,7 +2635,7 @@ public class TikTokPreferenceFragment extends AbstractPreferenceFragment {
         refreshStatusCard();
         if (turnedOn) {
             SettingsActionBanner.showRestart(context,
-                    L10n.t(context, "Hushfeed turns back on when TikTok restarts."));
+                    L10n.t(context, "TikTok+ turns back on when TikTok restarts."));
         } else if (notSaved) {
             SettingsActionBanner.showNotice(context, L10n.t(context, "Couldn't save the change. Try again."));
         } else {

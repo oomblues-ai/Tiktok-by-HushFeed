@@ -55,7 +55,7 @@ public class TikTokActivityHook {
             // its press brings the row back (#244).
             boolean reachable = ForYouTabSettingsShortcut.opensSettingsNow()
                     || HomeTabSettingsShortcut.opensSettingsNow();
-            if (!reachable) Logger.printInfo(() -> "No long press opens Hushfeed settings, so its row stays");
+            if (!reachable) Logger.printInfo(() -> "No long press opens TikTok+ settings, so its row stays");
             return !reachable;
         } catch (Throwable failure) {
             Logger.printException(() -> "showSettingsRow failure", failure);

@@ -152,7 +152,7 @@ public final class ProblemReport {
     }
 
     private static String head(Facts facts) {
-        return "Hushfeed and TikTok: " + versions(facts) + "\n" + "Phone: " + device(facts) + "\n\n";
+        return "TikTok+ and TikTok: " + versions(facts) + "\n" + "Phone: " + device(facts) + "\n\n";
     }
 
     private static String tail() {
@@ -171,8 +171,8 @@ public final class ProblemReport {
     static String switches(Facts facts, int room) {
         List<String> titles = facts.switchesOn;
         String heading = titles.isEmpty()
-                ? "Hushfeed switches that are on: none"
-                : "Hushfeed switches that are on (" + titles.size() + "):";
+                ? "TikTok+ switches that are on: none"
+                : "TikTok+ switches that are on (" + titles.size() + "):";
         StringBuilder text = new StringBuilder(heading);
         for (int index = 0; index < titles.size(); index++) {
             String line = "\n- " + titles.get(index);

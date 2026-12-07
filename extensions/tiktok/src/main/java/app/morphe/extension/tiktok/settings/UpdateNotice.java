@@ -121,7 +121,7 @@ public final class UpdateNotice {
         String newer;
         Notes notes;
         try {
-            String answer = fetcher.fetch("Hushfeed/" + current);
+            String answer = fetcher.fetch("TikTok+/" + current);
             newer = newerRelease(answer, current, Settings.UPDATE_DISMISSED.get());
             if (newer == null) return;
             notes = notesOf(notesText(answer));
@@ -285,7 +285,7 @@ public final class UpdateNotice {
             if (activity.isFinishing() || activity.isDestroyed()) return;
             SettingsUi.syncDarkMode(activity);
             AlertDialog dialog = new AlertDialog.Builder(activity)
-                    .setTitle(L10n.f(activity, "Hushfeed %1$s is out", tag))
+                    .setTitle(L10n.f(activity, "TikTok+ %1$s is out", tag))
                     .setMessage(message(activity, current, notes))
                     .setPositiveButton(L10n.t(activity, "Update"), (ignored, which) -> openUpdate(activity, tag))
                     .setNegativeButton(L10n.t(activity, "Dismiss"), (ignored, which) ->

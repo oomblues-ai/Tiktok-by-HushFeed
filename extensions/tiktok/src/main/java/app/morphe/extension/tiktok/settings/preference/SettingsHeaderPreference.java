@@ -22,7 +22,7 @@ import android.widget.TextView;
 @SuppressWarnings("deprecation")
 public final class SettingsHeaderPreference extends Preference {
     /** The product name, which reads the same in every language and is not translated. */
-    private static final String BRAND_MARK = "Hushfeed";
+    private static final String BRAND_MARK = "TikTok+";
 
     private enum Kind {
         MASTER,
